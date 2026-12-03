@@ -1,0 +1,178 @@
+# MINECRAFT_INVENTARIO
+# De cofre a inventario y de inventario a yunque para modificar el nombre de los items
+
+inventario = []
+cofre = []
+
+# REQUISITO 1: Agregar registros (registro inicial)
+cantidad = int(input("que items y cuantos tienes en tu inventario?"))
+
+for i in range(cantidad):
+    print("items", i + 1)
+    item = {
+        "nombre": input("Ingresa el nombre: "),
+        "clasificacion": input("Ingresa el tipo de item: "),
+        "cantidad": int(input("cuantos tienes de este item: ")),
+        "ubicacion": "inventario"
+    }
+    inventario.append(item)
+
+# REQUISITO 2: Menu principal
+salir = False
+while salir == False:
+    print("Que necesitas hacer en tu inventario?")
+    print("1.-cambiar nombre a un item, " \
+          "2.-agregar un item a tu inventario, " \
+          "3.-mover un item a un cofre, " \
+          "4.-sacar un item de un cofre")
+    print("5.-ver inventario y cofre, " \
+          "6.-buscar un item, " \
+          "7.-borrar un item, " \
+          "8.-contar items y salir")
+    opcion = int(input("escriba el numero de la opcion que quiierer reali8zar"))
+
+    # REQUISITO 3: Modificar registros (yunque)
+    if opcion == 1:
+        if len(inventario) == 0:
+            print("ERROR: no tienes items en tu inventario para cambiar nombre en el yunque")
+        else:
+            nombre_actual = input("cual item quieres poner en el yunque para cambiar nombre: ")
+            encontrado = False
+            for item in inventario:
+                if item.get("nombre") == nombre_actual:
+                    nuevo_nombre = input("escribe el nuevo nombre para el item: ")
+                    item["nombre"] = nuevo_nombre
+                    print("listo ahora se llama:", item.get("nombre"))
+                    encontrado = True
+            if encontrado == False:
+                print("ERROR: ese item no esta en tu inventario")
+
+    # REQUISITO 4: Agregar registros (mas items al inventario)
+    elif opcion == 2:
+        mas_items = int(input("cuantos items diferentes quieres agregar a tu inventario?"))
+        for i in range(mas_items):
+            print("items", i + 1)
+            item = {
+                "nombre": input("Ingresa el nombre: "),
+                "clasificacion": input("Ingresa el tipo de item: "),
+                "cantidad": int(input("cuantos tienes de este item: ")),
+                "ubicacion": "inventario"
+            }
+            inventario.append(item)
+
+    # REQUISITO 5: Mover de inventario a cofre
+    elif opcion == 3:
+        if len(inventario) == 0:
+            print("ERROR: no tienes ningun item en tu inventario para mover a un cofre")
+        else:
+            nombre_mover = input("que item quieres mover a un cofre: ")
+            movido = False
+            for item in inventario:
+                if item.get("nombre") == nombre_mover:
+                    item["ubicacion"] = "cofre"
+                    cofre.append(item)
+                    inventario.remove(item)
+                    print("se movio", nombre_mover, "a un cofre")
+                    movido = True
+                    break
+            if movido == False:
+                print("ERROR: no tienes ese item en tu inventario")
+
+    # REQUISITO 6: Sacar un item de un cofre
+    elif opcion == 4:
+        if len(cofre) == 0:
+            print("ERROR: no tienes ningun item en el cofre para sacar")
+        else:
+            nombre_sacar = input("que item quieres sacar de un cofre: ")
+            sacado = False
+            for item in cofre:
+                if item.get("nombre") == nombre_sacar:
+                    item["ubicacion"] = "inventario"
+                    inventario.append(item)
+                    cofre.remove(item)
+                    print("se saco", nombre_sacar, "del cofre a tu inventario")
+                    sacado = True
+                    break
+            if sacado == False:
+                print("ERROR: ese item no esta en el cofre")
+
+    # REQUISITO 7: Consultar registros
+    elif opcion == 5:
+        print("LISTA DE TU INVENTARIO")
+        if len(inventario) == 0:
+            print("no tienes items en tu inventario")
+        else:
+            for item in inventario:
+                print("Nombre del item:", item.get("nombre"))
+                print("Clasificacion:", item.get("clasificacion"))
+                print("Cantidad:", item.get("cantidad"))
+
+        print("LO QUE TIENES EN TU COFRE")
+        if len(cofre) == 0:
+            print("no tienes items en tu cofre")
+        else:
+            for item in cofre:
+                print("Nombre del item:", item.get("nombre"))
+                print("Clasificacion:", item.get("clasificacion"))
+                print("Cantidad:", item.get("cantidad"))
+
+        print("TODOS LOS VALORES DE ITEMS DE MINECRAFT")
+        for item in inventario:
+            for clave, valor in item.items():
+                print(clave, ":", valor)
+        for item in cofre:
+            for clave, valor in item.items():
+                print(clave, ":", valor)
+
+    # REQUISITO 8: Buscar registros
+    elif opcion == 6:
+        if len(inventario) == 0 and len(cofre) == 0:
+            print("ERROR: no tienes ningun item ni en inventario ni en cofre para buscar")
+        else:
+            buscar = input("escribe el nombre del item que buscas: ")
+            encontrado = False
+            for item in inventario:
+                if item.get("nombre") == buscar:
+                    print("encontrado en inventario:")
+                    for clave, valor in item.items():
+                        print(clave, ":", valor)
+                    encontrado = True
+            for item in cofre:
+                if item.get("nombre") == buscar:
+                    print("encontrado en cofre:")
+                    for clave, valor in item.items():
+                        print(clave, ":", valor)
+                    encontrado = True
+            if encontrado == False:
+                print("no se encontro ese item")
+
+    # REQUISITO 9: Eliminar registros
+    elif opcion == 7:
+        if len(inventario) == 0:
+            print("ERROR: no tienes items en tu inventario para borrar")
+        else:
+            nombre_borrar = input("que item quieres borrar de tu inventario: ")
+            borrado = False
+            for item in inventario:
+                if item.get("nombre") == nombre_borrar:
+                    inventario.remove(item)
+                    print("item borrado")
+                    borrado = True
+                    break
+            if borrado == False:
+                print("ERROR: ese item no esta en tu inventario")
+
+    # REQUISITO 10: Contar registros y salir del sistema
+    elif opcion == 8:
+        total_inv = 0
+        for item in inventario:
+            total_inv = total_inv + item.get("cantidad")
+        total_cofre = 0
+        for item in cofre:
+            total_cofre = total_cofre + item.get("cantidad")
+        print("total de tipos en inventario:", len(inventario), "| unidades:", total_inv)
+        print("total de tipos en cofre:", len(cofre), "| unidades:", total_cofre)
+        salir = True
+
+    else:
+        print("esa opcion no existe")
